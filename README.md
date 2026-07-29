@@ -32,10 +32,18 @@ desplegable.
 
 - **Maker Studio** con API `>= 1.0.0` (y `registerPriority` disponible).
 - Plugin **`[MDLN] Building Transparency`** en `Plugins/` — declarado en
-  `manifest.requires` con `enforcement: "none"` + `url`. Sin el plugin el mod
-  **carga**; Maker Studio avisa con su propio diálogo/link. El fade in-game
-  necesita el plugin instalado.
+  `manifest.requires` con `enforcement: "none"` + link a
+  [releases/latest](https://github.com/MellowB1/-MDLN-Transparencies/releases/latest).
+  Sin el plugin el mod **carga**; Maker Studio avisa con su propio diálogo/link.
+  El fade in-game necesita el plugin instalado.
 - Repo del mod: [MellowB1/Maker-Studio-Transparecies](https://github.com/MellowB1/Maker-Studio-Transparecies).
+
+## Publicar (Marketplace)
+
+1. Asegura `manifest.json#version` = versión a publicar.
+2. Crea tag `vX.Y.Z` (debe coincidir con el manifest) y push del tag.
+3. El workflow `publish.yml` genera el zip, la release y abre PR al registry
+   (requiere secret `REGISTRY_PAT` y fork de `Toskan4134/maker-studio-mods`).
 
 ## Estructura
 
@@ -44,4 +52,5 @@ desplegable.
   manifest.json
   index.js
   README.md
+  .github/workflows/publish.yml
 ```
