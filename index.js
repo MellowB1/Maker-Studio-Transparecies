@@ -62,23 +62,11 @@ function scrubPriorityDropdown(root) {
 
 function startPriorityListObserver() {
   if (priorityListObserver || typeof MutationObserver === "undefined") return;
-  priorityListObserver = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const node of m.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        if (isPriorityDropdownRoot(node) || isPriorityDropdownRoot(node.parentElement)) {
-          scrubPriorityDropdown(isPriorityDropdownRoot(node) ? node : node.parentElement);
-        } else if ((node.textContent || "").includes("Above 5")) {
-          let p = node;
-          for (let i = 0; i < 6 && p; i++, p = p.parentElement) {
-            if (isPriorityDropdownRoot(p)) {
-              scrubPriorityDropdown(p);
-              break;
-            }
-          }
-        }
-      }
-    }
+  // Only scrub Maker Studio's value dropdown panels: scanning the whole page hid
+  // any element whose text is a bare number, such as map IDs in the map tree.
+  priorityListObserver = new MutationObserver(() => {
+    for (const panel of document.querySelectorAll(".value-dropdown-panel"))
+      if (isPriorityDropdownRoot(panel)) scrubPriorityDropdown(panel);
   });
   priorityListObserver.observe(document.body, { childList: true, subtree: true });
 }
